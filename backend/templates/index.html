@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MongoDB Cluster Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <h1>MongoDB Distributed System</h1>
+            <button id="failover-btn" class="btn btn-danger" onclick="toggleFailover()">
+                Simular Falha do Primário
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="dashboard-section">
+            <h2>Status do Cluster</h2>
+            <div id="cluster-container" class="cluster-grid">
+                </div>
+        </section>
+
+        <div class="content-grid">
+            <section class="dashboard-section table-section">
+                <h2>Livros Cadastrados</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Título</th>
+                                <th>Autor</th>
+                                <th>Ano</th>
+                            </tr>
+                        </thead>
+                        <tbody id="books-table">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="dashboard-section form-section">
+                <h2>Adicionar Novo Livro</h2>
+                <form id="book-form" onsubmit="event.preventDefault(); addBook();">
+                    <div class="form-group">
+                        <label for="title">Título</label>
+                        <input id="title" type="text" placeholder="Ex: Clean Code" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="author">Autor</label>
+                        <input id="author" type="text" placeholder="Ex: Robert C. Martin" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="year">Ano de Lançamento</label>
+                        <input id="year" type="number" placeholder="Ex: 2008" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Salvar Livro</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
